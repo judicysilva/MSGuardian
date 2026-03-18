@@ -1,0 +1,3 @@
+import { useState } from 'react'
+import { pb } from '../lib/pocketbase'
+export default function Login(){const [email,setEmail]=useState('');const [password,setPassword]=useState('');async function login(){try{await pb.collection('users').authWithPassword(email,password);location.reload()}catch{alert('erro')}}return(<div><h1>Login</h1><input onChange={e=>setEmail(e.target.value)}/><input type='password' onChange={e=>setPassword(e.target.value)}/><button onClick={login}>Entrar</button></div>)}
